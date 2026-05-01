@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Dashboard</title>
+
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<nav>
+
+<h2>Finance Analytics</h2>
+
+<div>
+<a href="/">Home</a>
+<a href="/dashboard">Dashboard</a>
+<a href="/data">Dataset</a>
+<a href="/upload">Upload</a>
+</div>
+
+</nav>
+
+<div class="container">
+
+<h1>Global Finance Dashboard</h1>
+
+<div id="chart1"></div>
+<div id="chart2"></div>
+<div id="chart3"></div>
+
+</div>
+
+<script>
+
+var graph1 = {{graph1 | safe}}
+Plotly.newPlot("chart1", graph1.data, graph1.layout)
+
+var graph2 = {{graph2 | safe}}
+Plotly.newPlot("chart2", graph2.data, graph2.layout)
+
+var graph3 = {{graph3 | safe}}
+Plotly.newPlot("chart3", graph3.data, graph3.layout)
+
+</script>
+
+</body>
+</html>
